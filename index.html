@@ -3,486 +3,375 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ኢህሳን ሙስሊም ወጣቶች</title>
+  <title>ኢህሳን ሙስሊም ወጣቶች | Ihsan Muslim Youth</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Ethiopic', sans-serif;
+    }
+    .hidden-section {
+      display: none;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 scroll-smooth">
-  <!-- ሄደር (Header) -->
-  <header class="bg-emerald-900 text-white sticky top-0 z-20 shadow">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- በግራ፡ ስሙ ከአርማው ፊት ላይ፣ አርማው ከስሙ ቀጥሎ -->
-      <a href="#" class="flex items-center gap-3">
-        <div class="text-left">
-          <span id="brand-name" class="font-bold text-base sm:text-lg block leading-tight">
-            ኢህሳን ሙስሊም ወጣቶች
-          </span>
-          <span id="brand-subtitle" class="text-[11px] text-emerald-200">
-            ማህበራዊና መንፈሳዊ እንቅስቃሴ
-          </span>
-        </div>
-        <img
-          src="https://placehold.co/96x96/065f46/ffffff?text=Ihsan"
-          alt="የኢህሳን ሙስሊም ወጣቶች አርማ"
-          class="w-11 h-11 rounded-full object-cover border-2 border-emerald-300 bg-emerald-800 shrink-0"
-        />
-      </a>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-      <!-- በቀኝ፡ ዜናዎች፣ ማስታወቂያ እና መግቢያ/ምዝገባ -->
-      <nav class="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm">
-        <a href="#news" data-i18n="navNews" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-800 transition">ዜናዎች</a>
-        <a href="#announcements" data-i18n="navAnn" class="px-2.5 py-1.5 rounded-lg hover:bg-emerald-800 transition">ማስታወቂያ</a>
-        <a
-          href="#auth"
-          data-i18n="navAuth"
-          onclick="switchAuthTab('login')"
-          class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 font-medium transition"
-        >
-          Log in / ምዝገባ
-        </a>
-      </nav>
+  <!-- ሄደር (Header) -->
+  <header class="bg-emerald-800 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center space-x-3 space-x-reverse">
+        <div class="w-10 h-10 bg-white text-emerald-800 rounded-full flex items-center justify-center font-bold text-xl shadow">
+          ኢ
+        </div>
+        <div>
+          <h1 class="text-xl font-bold leading-tight" data-i18n="siteTitle">ኢህሳን ሙስሊም ወጣቶች</h1>
+          <p class="text-xs text-emerald-200" data-i18n="siteSubtitle">በጎ አድራጎት፣ እውቀትና ወንድማማችነት</p>
+        </div>
+      </div>
+
+      <!-- የቋንቋ መቀየሪያ እና የውጣ ቁልፍ -->
+      <div class="flex items-center gap-3">
+        <select id="langSelector" onchange="changeLanguage(this.value)" class="bg-emerald-700 text-white text-sm rounded-lg px-3 py-1.5 border border-emerald-600 focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <option value="am">አማርኛ</option>
+          <option value="om">Afaan Oromoo</option>
+          <option value="en">English</option>
+        </select>
+
+        <button id="logoutBtn" onclick="logout()" class="hidden-section bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-1.5 rounded-lg transition">
+          <span data-i18n="logout">ውጣ</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ከሄደሩ ቀኝ ትንሽ ዝቅ ብሎ የቋንቋ መቀየሪያ በተን -->
-  <div class="max-w-6xl mx-auto px-4 pt-3 flex justify-end">
-    <div class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 shadow-sm">
-      <button
-        id="btn-am"
-        type="button"
-        onclick="setLanguage('am')"
-        class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-800 text-white transition"
-      >
-        አማርኛ
-      </button>
-      <button
-        id="btn-en"
-        type="button"
-        onclick="setLanguage('en')"
-        class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition"
-      >
-        English
-      </button>
-    </div>
-  </div>
+  <!-- ዋናው ይዘት -->
+  <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
 
-  <!-- መነሻ Banner -->
-  <section class="max-w-6xl mx-auto px-4 pt-4 pb-6">
-    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6">
-      <div class="flex-1">
-        <span data-i18n="badge" class="inline-block text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
-          ይፋዊ ድረ-ገጽ
-        </span>
-        <h1 data-i18n="heroTitle" class="text-2xl sm:text-3xl font-bold mt-3 text-slate-900">
-          ኢህሳን ሙስሊም ወጣቶች
-        </h1>
-        <p data-i18n="heroDesc" class="text-slate-600 mt-2 leading-relaxed text-sm sm:text-base">
-          የወጣቶችን አንድነት፣ በጎ አድራጎት፣ ትምህርት እና የማህበረሰብ አገልግሎት የሚያጠናክር ማህበር። በቅርብ የተሠሩ ሥራዎቻችንን፣ ዜናዎችን እና ማስታወቂያዎችን እዚህ ያግኙ።
-        </p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a href="#works" data-i18n="btnWorks" class="bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-emerald-900">
-            የተሠሩ ሥራዎች
-          </a>
-          <a href="#auth" data-i18n="btnJoin" onclick="switchAuthTab('signup')" class="bg-slate-100 text-slate-800 px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-200">
-            አባል ይሁኑ (Sign up)
-          </a>
+    <!-- ========================================== -->
+    <!-- 1ኛው ስክሪን፡ የተሰሩ ስራዎች እና መመዝገቢያ/መግቢያ ብቻ -->
+    <!-- ========================================== -->
+    <div id="landingScreen" class="space-y-12">
+
+      <!-- የኢህሳን ሙስሊም ወጣቶች የተሰሩ ስራዎች -->
+      <section>
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-emerald-900 mb-2" data-i18n="worksTitle">የተሰሩ ስራዎች</h2>
+          <p class="text-slate-600 max-w-2xl mx-auto" data-i18n="worksDesc">በኢህሳን ሙስሊም ወጣቶች ማህበር የተከናወኑ ዋና ዋና የማህበረሰብ እና የበጎ አድራጎት ስራዎች።</p>
         </div>
-      </div>
-      <div class="w-full md:w-80 shrink-0">
-        <img
-          src="https://placehold.co/640x400/ecfdf5/065f46?text=Ihsan+Youth+Banner"
-          alt="የማህበሩ መግቢያ ምስል"
-          class="w-full h-48 object-cover rounded-xl border border-emerald-100"
-        />
-      </div>
-    </div>
-  </section>
 
-  <!-- መሃል፡ በቅርብ የተሠሩ ሥራዎች (ፎቶዎች) -->
-  <section id="works" class="max-w-6xl mx-auto px-4 py-8">
-    <div class="flex items-end justify-between mb-4">
-      <div>
-        <h2 data-i18n="worksTitle" class="text-xl sm:text-2xl font-bold">በቅርብ የተሠሩ ሥራዎች</h2>
-        <p data-i18n="worksSub" class="text-sm text-slate-500">የማህበሩን የቅርብ ጊዜ እንቅስቃሴዎች ፎቶዎች</p>
-      </div>
-    </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- ስራ 1 -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
+            <div class="h-44 bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-lg">
+              [የበጎ አድራጎት ድጋፍ ፎቶ]
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-emerald-900 mb-2" data-i18n="work1Title">የረመዳን እና የኢድ ድጋፍ</h3>
+              <p class="text-sm text-slate-600" data-i18n="work1Desc">ለአቅመ ደካማ ወገኖች የምግብ እህል እና የበዓል ስጦታ የማሰባሰብና የማከፋፈል ስራ።</p>
+            </div>
+          </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-        <img
-          src="https://placehold.co/600x400/d1fae5/064e3b?text=Charity+Drive"
-          alt="የበጎ አድራጎት ስራ"
-          class="w-full h-48 object-cover"
-        />
-        <div class="p-4">
-          <span data-i18n="w1Tag" class="text-xs text-emerald-700 font-semibold">በጎ አድራጎት</span>
-          <h3 data-i18n="w1Title" class="font-bold text-base mt-1">የድጋፍ ስርጭት መርሃ-ግብር</h3>
-          <p data-i18n="w1Desc" class="text-sm text-slate-600 mt-1">ለተቸገሩ ቤተሰቦች የምግብና የቁሳቁስ ድጋፍ የተደረገበት ቀን።</p>
+          <!-- ስራ 2 -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
+            <div class="h-44 bg-amber-100 flex items-center justify-center text-amber-800 font-bold text-lg">
+              [የትምህርት ዘመቻ ፎቶ]
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-emerald-900 mb-2" data-i18n="work2Title">የትምህርትና ስልጠና መድረኮች</h3>
+              <p class="text-sm text-slate-600" data-i18n="work2Desc">ለወጣቶች የቁርዓን፣ የስነ-ምግባር እና የክህሎት ማዳበሪያ ስልጠናዎችን መስጠት።</p>
+            </div>
+          </div>
+
+          <!-- ስራ 3 -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
+            <div class="h-44 bg-teal-100 flex items-center justify-center text-teal-800 font-bold text-lg">
+              [የአካባቢ ጥበቃ ፎቶ]
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-emerald-900 mb-2" data-i18n="work3Title">ደም ልገሳና አካባቢ ጥበቃ</h3>
+              <p class="text-sm text-slate-600" data-i18n="work3Desc">በየጊዜው የሚካሄድ የበጎ ፈቃድ ደም ልገሳ እና የችግኝ ተከላ መርሃ ግብር።</p>
+            </div>
+          </div>
         </div>
-      </article>
+      </section>
 
-      <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-        <img
-          src="https://placehold.co/600x400/e2e8f0/0f172a?text=Youth+Seminar"
-          alt="የወጣቶች ውይይት"
-          class="w-full h-48 object-cover"
-        />
-        <div class="p-4">
-          <span data-i18n="w2Tag" class="text-xs text-emerald-700 font-semibold">ትምህርትና ስልጠና</span>
-          <h3 data-i18n="w2Title" class="font-bold text-base mt-1">የወጣቶች የግንዛቤ ማስጨበጫ መድረክ</h3>
-          <p data-i18n="w2Desc" class="text-sm text-slate-600 mt-1">ስለ ትምህርት፣ ሥራ ፈጠራ እና ማህበራዊ ኃላፊነት የተካሄደ ውይይት።</p>
+      <!-- የመመዝገቢያ እና መግቢያ ቅጽ -->
+      <section class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+        <div class="flex border-b border-slate-200 mb-6">
+          <button id="tabRegister" onclick="switchAuthTab('register')" class="w-1/2 pb-3 text-center font-bold text-emerald-800 border-b-2 border-emerald-700" data-i18n="tabRegister">
+            አዲስ ምዝገባ
+          </button>
+          <button id="tabLogin" onclick="switchAuthTab('login')" class="w-1/2 pb-3 text-center font-semibold text-slate-500 hover:text-emerald-700" data-i18n="tabLogin">
+            ግባ (Login)
+          </button>
         </div>
-      </article>
 
-      <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-        <img
-          src="https://placehold.co/600x400/fef3c7/78350f?text=Community+Cleanup"
-          alt="የጽዳት ዘመቻ"
-          class="w-full h-48 object-cover"
-        />
-        <div class="p-4">
-          <span data-i18n="w3Tag" class="text-xs text-emerald-700 font-semibold">አካባቢ ጥበቃ</span>
-          <h3 data-i18n="w3Title" class="font-bold text-base mt-1">የሰፈር ጽዳትና ተከላ ዘመቻ</h3>
-          <p data-i18n="w3Desc" class="text-sm text-slate-600 mt-1">አባላት በጋራ የተሳተፉበት የአካባቢ ማጽዳትና የችግኝ እንክብካቤ።</p>
-        </div>
-      </article>
+        <!-- የምዝገባ ቅጽ -->
+        <form id="registerForm" onsubmit="handleAuth(event, 'register')" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="fullName">ሙሉ ስም</label>
+            <input type="text" id="regName" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="ሙሉ ስምዎን ያስገቡ" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="phoneOrEmail">ስልክ ቁጥር ወይም ኢሜይል</label>
+            <input type="text" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="09... ወይም email@example.com" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="password">የይለፍ ቃል</label>
+            <input type="password" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-lg transition shadow" data-i18n="btnRegister">
+            ተመዝገብና ግባ
+          </button>
+        </form>
+
+        <!-- የመግቢያ (ሎጊን) ቅጽ -->
+        <form id="loginForm" onsubmit="handleAuth(event, 'login')" class="space-y-4 hidden-section">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="phoneOrEmail">ስልክ ቁጥር ወይም ኢሜይል</label>
+            <input type="text" id="loginUser" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="09... ወይም email@example.com" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="password">የይለፍ ቃል</label>
+            <input type="password" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-lg transition shadow" data-i18n="btnLogin">
+            ግባ
+          </button>
+        </form>
+        <p class="text-xs text-slate-500 text-center mt-4" data-i18n="authNote">ከተመዘገቡ ወይም ከገቡ በኋላ ዜናዎችን እና ማስታወቂያዎችን ማየት ይችላሉ።</p>
+      </section>
     </div>
-  </section>
 
-  <!-- ዜናዎች እና ማስታወቂያዎች -->
-  <section class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <!-- ዜናዎች -->
-    <div id="news" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-      <h2 data-i18n="newsTitle" class="text-xl font-bold mb-4 text-emerald-900">ዜናዎች</h2>
-      <div class="space-y-4">
-        <article class="border-b border-slate-100 pb-3">
-          <p data-i18n="n1Date" class="text-xs text-slate-400">ታኅሣሥ 2026</p>
-          <h3 data-i18n="n1Title" class="font-semibold text-base mt-0.5">አዲስ የአባላት ምዝገባ ምዕራፍ ተጀመረ</h3>
-          <p data-i18n="n1Desc" class="text-sm text-slate-600 mt-1">በማህበሩ ኮሚቴዎች ውስጥ መሳተፍ የሚፈልጉ ወጣቶች ከታች ባለው ቅጽ መመዝገብ ይችላሉ።</p>
-        </article>
-        <article>
-          <p data-i18n="n2Date" class="text-xs text-slate-400">ህዳር 2026</p>
-          <h3 data-i18n="n2Title" class="font-semibold text-base mt-0.5">የሩብ ዓመት የእንቅስቃሴ ማጠቃለያ</h3>
-          <p data-i18n="n2Desc" class="text-sm text-slate-600 mt-1">ባለፉት ወራት የተከናወኑ ዋና ዋና ፕሮጀክቶች ሪፖርት ተዘጋጅቷል።</p>
-        </article>
-      </div>
-    </div>
+    <!-- ========================================== -->
+    <!-- 2ኛው ስክሪን፡ ከምዝገባ/ሎጊን በኋላ (ዜና እና ማስታወቂያ) -->
+    <!-- ========================================== -->
+    <div id="dashboardScreen" class="hidden-section space-y-10">
 
-    <!-- ማስታወቂያዎች -->
-    <div id="announcements" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-      <h2 data-i18n="annTitle" class="text-xl font-bold mb-4 text-emerald-900">ማስታወቂያዎች</h2>
-      <div class="space-y-4">
-        <article class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
-          <span data-i18n="a1Tag" class="text-xs font-semibold text-emerald-800">አስቸኳይ ጥሪ</span>
-          <h3 data-i18n="a1Title" class="font-semibold text-base mt-1">ጠቅላላ የአባላት ስብሰባ</h3>
-          <p data-i18n="a1Desc" class="text-sm text-slate-700 mt-1">ቀን፣ ሰዓት እና ቦታ በTelegram ቻናላችን እና በዚህ ገጽ ይገለጻል።</p>
-        </article>
-        <article class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <span data-i18n="a2Tag" class="text-xs font-semibold text-slate-600">መረጃ</span>
-          <h3 data-i18n="a2Title" class="font-semibold text-base mt-1">የበጎ ፈቃድ ቡድን ምርጫ</h3>
-          <p data-i18n="a2Desc" class="text-sm text-slate-700 mt-1">ፍላጎት ያላቸው አባላት ስማቸውን በምዝገባ ቅጽ ላይ ያስመዝግቡ።</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- የአባላት ምዝገባ / Log in & Sign in -->
-  <section id="auth" class="max-w-xl mx-auto px-4 py-10">
-    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-      <h2 data-i18n="authTitle" class="text-xl font-bold text-center">የአባላት መግቢያ እና ምዝገባ</h2>
-      <p data-i18n="authNote" class="text-xs text-slate-500 text-center mt-1">
-        (የመጀመሪያ ቅጂ — ሙሉ የዳታቤዝ ማረጋገጫ በኋላ ይገናኛል)
-      </p>
-
-      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl mt-5">
-        <button
-          id="tab-login"
-          type="button"
-          onclick="switchAuthTab('login')"
-          class="py-2 rounded-lg text-sm font-semibold bg-white text-emerald-900 shadow-sm"
-        >
-          Log in
-        </button>
-        <button
-          id="tab-signup"
-          type="button"
-          onclick="switchAuthTab('signup')"
-          data-i18n="tabSignup"
-          class="py-2 rounded-lg text-sm font-semibold text-slate-600"
-        >
-          Sign in / ምዝገባ
-        </button>
-      </div>
-
-      <!-- Log in Form -->
-      <form id="form-login" onsubmit="handleAuthSubmit(event, 'login')" class="mt-5 space-y-3">
+      <!-- የእንኳን ደህና መጡ መልእክት -->
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-6 flex flex-wrap justify-between items-center gap-4">
         <div>
-          <label data-i18n="lblId" class="block text-xs font-medium text-slate-700 mb-1">ኢሜይል ወይም ስልክ</label>
-          <input
-            type="text"
-            required
-            placeholder="member@example.com / 09..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
+          <h2 class="text-2xl font-bold text-emerald-900">
+            <span data-i18n="welcomeUser">እንኳን ደህና መጡ፣</span> <span id="displayUserName">አባል</span>!
+          </h2>
+          <p class="text-emerald-700 text-sm mt-1" data-i18n="dashboardSubtitle">የአባላት ዳሽቦርድ፡ ወቅታዊ ዜናዎች እና ማስታወቂያዎች</p>
         </div>
-        <div>
-          <label data-i18n="lblPass" class="block text-xs font-medium text-slate-700 mb-1">የይለፍ ቃል</label>
-          <input
-            type="password"
-            required
-            placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-        </div>
-        <button
-          type="submit"
-          data-i18n="btnLogin"
-          class="w-full bg-emerald-800 hover:bg-emerald-900 text-white py-2.5 rounded-xl text-sm font-semibold transition"
-        >
-          ግባ (Log in)
-        </button>
-      </form>
+      </div>
 
-      <!-- Sign up / Registration Form -->
-      <form id="form-signup" onsubmit="handleAuthSubmit(event, 'signup')" class="mt-5 space-y-3 hidden">
-        <div>
-          <label data-i18n="lblName" class="block text-xs font-medium text-slate-700 mb-1">ሙሉ ስም</label>
-          <input
-            type="text"
-            required
-            placeholder="Full name / ሙሉ ስም"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-        </div>
-        <div>
-          <label data-i18n="lblPhone" class="block text-xs font-medium text-slate-700 mb-1">ስልክ ቁጥር</label>
-          <input
-            type="tel"
-            required
-            placeholder="09XXXXXXXX"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-        </div>
-        <div>
-          <label data-i18n="lblPass" class="block text-xs font-medium text-slate-700 mb-1">የይለፍ ቃል</label>
-          <input
-            type="password"
-            required
-            placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
-          />
-        </div>
-        <button
-          type="submit"
-          data-i18n="btnSignup"
-          class="w-full bg-emerald-800 hover:bg-emerald-900 text-white py-2.5 rounded-xl text-sm font-semibold transition"
-        >
-          ተመዝገብ (Sign up)
-        </button>
-      </form>
+      <!-- ዜናዎች ክፍል -->
+      <section>
+        <h3 class="text-2xl font-bold text-emerald-900 border-r-4 border-emerald-700 pr-3 mb-5" data-i18n="newsTitle">ወቅታዊ ዜናዎች</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">ታህሳስ 2019</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-3 mb-2" data-i18n="news1Title">የበጎ ፈቃድ የደም ልገሳ መርሃ ግብር ተሳካ</h4>
+            <p class="text-sm text-slate-600" data-i18n="news1Desc">በኢህሳን ሙስሊም ወጣቶች አስተባባሪነት የተካሄደው የደም ልገሳ መርሃ ግብር በርካታ ወጣቶች በተሳተፉበት በስኬት ተጠናቋል።</p>
+          </article>
 
-      <p id="auth-message" class="mt-3 text-xs text-center text-emerald-700 font-medium hidden"></p>
+          <article class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">ታህሳስ 2019</span>
+            <h4 class="text-lg font-bold text-slate-900 mt-3 mb-2" data-i18n="news2Title">አዲስ የስልጠና ማዕከል ስራ ጀመረ</h4>
+            <p class="text-sm text-slate-600" data-i18n="news2Desc">ለወጣቶች የሙያ እና የቋንቋ ስልጠና የሚሰጥበት አዲስ ማዕከል በይፋ ተመርቆ አገልግሎት መስጠት ጀምሯል።</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ማስታወቂያዎች ክፍል -->
+      <section>
+        <h3 class="text-2xl font-bold text-amber-800 border-r-4 border-amber-500 pr-3 mb-5" data-i18n="announcementsTitle">ማስታወቂያዎች</h3>
+        <div class="space-y-4">
+          <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-lg shadow-sm">
+            <h4 class="font-bold text-amber-900 mb-1" data-i18n="ann1Title">ጠቅላላ የአባላት ስብሰባ ጥሪ</h4>
+            <p class="text-sm text-amber-800" data-i18n="ann1Desc">በመጪው እሁድ ከረፋዱ 4:00 ሰዓት ጀምሮ በማህበሩ ዋና ጽ/ቤት ወሳኝ ውይይት ስለሚደረግ ሁሉም አባላት እንድትገኙ እናሳስባለን።</p>
+          </div>
+
+          <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-lg shadow-sm">
+            <h4 class="font-bold text-amber-900 mb-1" data-i18n="ann2Title">የበጎ ፈቃደኞች ምዝገባ ተከፍቷል</h4>
+            <p class="text-sm text-amber-800" data-i18n="ann2Desc">በሚቀጥለው ወር ለሚካሄደው የማህበረሰብ ድጋፍ ስራ አዲስ በጎ ፈቃደኞችን መመዝገብ ጀምረናል።</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ለቀጣይ የሚጨመሩ ፋይሎችና ክፍሎች ማስታወሻ -->
+      <section class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center text-slate-500">
+        <p class="font-semibold" data-i18n="futureSection">ለቀጣይ የሚጨመሩ ፋይሎች፣ ቅጾች እና ዝርዝር ክፍሎች እዚህ ጋር ይካተታሉ።</p>
+      </section>
+
     </div>
-  </section>
 
-  <!-- ግርጌ (Footer): ስልክ፣ YouTube እና Telegram -->
-  <footer class="bg-slate-900 text-slate-200 mt-8">
-    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-center sm:text-left">
-        <p data-i18n="footerOrg" class="font-bold text-white">ኢህሳን ሙስሊም ወጣቶች</p>
-        <p data-i18n="footerCopy" class="text-xs text-slate-400 mt-1">© 2026 ሁሉም መብቶች የተጠበቁ ናቸው</p>
-      </div>
+  </main>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 text-sm">
-        <a
-          href="tel:+251900000000"
-          data-i18n="phoneBtn"
-          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 transition"
-        >
-          📞 ስልክ: +251 9XX XXX XXX
-        </a>
-        <a
-          href="https://youtube.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl bg-red-700 hover:bg-red-600 text-white transition"
-        >
-          ▶ YouTube
-        </a>
-        <a
-          href="https://t.me"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white transition"
-        >
-          ✈ Telegram
-        </a>
-      </div>
+  <!-- ግርጌ (Footer) -->
+  <footer class="bg-slate-800 text-slate-300 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+      <p data-i18n="footerText">&copy; 2019 ኢህሳን ሙስሊም ወጣቶች። መብቱ በህግ የተጠበቀ ነው።</p>
     </div>
   </footer>
 
+  <!-- ጃቫስክሪፕት (ለስክሪን መቀያየር እና ቋንቋ) -->
   <script>
-    let currentLang = 'am';
-
     const translations = {
       am: {
-        title: 'ኢህሳን ሙስሊም ወጣቶች',
-        brandName: 'ኢህሳን ሙስሊም ወጣቶች',
-        brandSubtitle: 'ማህበራዊና መንፈሳዊ እንቅስቃሴ',
-        navNews: 'ዜናዎች',
-        navAnn: 'ማስታወቂያ',
-        navAuth: 'Log in / ምዝገባ',
-        badge: 'ይፋዊ ድረ-ገጽ',
-        heroTitle: 'ኢህሳን ሙስሊም ወጣቶች',
-        heroDesc: 'የወጣቶችን አንድነት፣ በጎ አድራጎት፣ ትምህርት እና የማህበረሰብ አገልግሎት የሚያጠናክር ማህበር። በቅርብ የተሠሩ ሥራዎቻችንን፣ ዜናዎችን እና ማስታወቂያዎችን እዚህ ያግኙ።',
-        btnWorks: 'የተሠሩ ሥራዎች',
-        btnJoin: 'አባል ይሁኑ (Sign up)',
-        worksTitle: 'በቅርብ የተሠሩ ሥራዎች',
-        worksSub: 'የማህበሩን የቅርብ ጊዜ እንቅስቃሴዎች ፎቶዎች',
-        w1Tag: 'በጎ አድራጎት',
-        w1Title: 'የድጋፍ ስርጭት መርሃ-ግብር',
-        w1Desc: 'ለተቸገሩ ቤተሰቦች የምግብና የቁሳቁስ ድጋፍ የተደረገበት ቀን።',
-        w2Tag: 'ትምህርትና ስልጠና',
-        w2Title: 'የወጣቶች የግንዛቤ ማስጨበጫ መድረክ',
-        w2Desc: 'ስለ ትምህርት፣ ሥራ ፈጠራ እና ማህበራዊ ኃላፊነት የተካሄደ ውይይት።',
-        w3Tag: 'አካባቢ ጥበቃ',
-        w3Title: 'የሰፈር ጽዳትና ተከላ ዘመቻ',
-        w3Desc: 'አባላት በጋራ የተሳተፉበት የአካባቢ ማጽዳትና የችግኝ እንክብካቤ።',
-        newsTitle: 'ዜናዎች',
-        n1Date: 'ታኅሣሥ 2026',
-        n1Title: 'አዲስ የአባላት ምዝገባ ምዕራፍ ተጀመረ',
-        n1Desc: 'በማህበሩ ኮሚቴዎች ውስጥ መሳተፍ የሚፈልጉ ወጣቶች ከታች ባለው ቅጽ መመዝገብ ይችላሉ።',
-        n2Date: 'ህዳር 2026',
-        n2Title: 'የሩብ ዓመት የእንቅስቃሴ ማጠቃለያ',
-        n2Desc: 'ባለፉት ወራት የተከናወኑ ዋና ዋና ፕሮጀክቶች ሪፖርት ተዘጋጅቷል።',
-        annTitle: 'ማስታወቂያዎች',
-        a1Tag: 'አስቸኳይ ጥሪ',
-        a1Title: 'ጠቅላላ የአባላት ስብሰባ',
-        a1Desc: 'ቀን፣ ሰዓት እና ቦታ በTelegram ቻናላችን እና በዚህ ገጽ ይገለጻል።',
-        a2Tag: 'መረጃ',
-        a2Title: 'የበጎ ፈቃድ ቡድን ምርጫ',
-        a2Desc: 'ፍላጎት ያላቸው አባላት ስማቸውን በምዝገባ ቅጽ ላይ ያስመዝግቡ።',
-        authTitle: 'የአባላት መግቢያ እና ምዝገባ',
-        authNote: '(የመጀመሪያ ቅጂ — ሙሉ የዳታቤዝ ማረጋገጫ በኋላ ይገናኛል)',
-        tabSignup: 'Sign in / ምዝገባ',
-        lblId: 'ኢሜይል ወይም ስልክ',
-        lblPass: 'የይለፍ ቃል',
-        btnLogin: 'ግባ (Log in)',
-        lblName: 'ሙሉ ስም',
-        lblPhone: 'ስልክ ቁጥር',
-        btnSignup: 'ተመዝገብ (Sign up)',
-        footerOrg: 'ኢህሳን ሙስሊም ወጣቶች',
-        footerCopy: '© 2026 ሁሉም መብቶች የተጠበቁ ናቸው',
-        phoneBtn: '📞 ስልክ: +251 9XX XXX XXX',
-        loginMsg: 'የመግቢያ ሙከራ ተቀባይነት አግኝቷል። (እውነተኛ ዳታቤዝ በኋላ ይገናኛል)',
-        signupMsg: 'የምዝገባ ሙከራ ተቀባይነት አግኝቷል። (እውነተኛ ዳታቤዝ በኋላ ይገናኛል)'
+        siteTitle: "ኢህሳን ሙስሊም ወጣቶች",
+        siteSubtitle: "በጎ አድራጎት፣ እውቀትና ወንድማማችነት",
+        logout: "ውጣ",
+        worksTitle: "የተሰሩ ስራዎች",
+        worksDesc: "በኢህሳን ሙስሊም ወጣቶች ማህበር የተከናወኑ ዋና ዋና የማህበረሰብ እና የበጎ አድራጎት ስራዎች።",
+        work1Title: "የረመዳን እና የኢድ ድጋፍ",
+        work1Desc: "ለአቅመ ደካማ ወገኖች የምግብ እህል እና የበዓል ስጦታ የማሰባሰብና የማከፋፈል ስራ።",
+        work2Title: "የትምህርትና ስልጠና መድረኮች",
+        work2Desc: "ለወጣቶች የቁርዓን፣ የስነ-ምግባር እና የክህሎት ማዳበሪያ ስልጠናዎችን መስጠት።",
+        work3Title: "ደም ልገሳና አካባቢ ጥበቃ",
+        work3Desc: "በየጊዜው የሚካሄድ የበጎ ፈቃድ ደም ልገሳ እና የችግኝ ተከላ መርሃ ግብር።",
+        tabRegister: "አዲስ ምዝገባ",
+        tabLogin: "ግባ (Login)",
+        fullName: "ሙሉ ስም",
+        phoneOrEmail: "ስልክ ቁጥር ወይም ኢሜይል",
+        password: "የይለፍ ቃል",
+        btnRegister: "ተመዝገብና ግባ",
+        btnLogin: "ግባ",
+        authNote: "ከተመዘገቡ ወይም ከገቡ በኋላ ዜናዎችን እና ማስታወቂያዎችን ማየት ይችላሉ።",
+        welcomeUser: "እንኳን ደህና መጡ፣",
+        dashboardSubtitle: "የአባላት ዳሽቦርድ፡ ወቅታዊ ዜናዎች እና ማስታወቂያዎች",
+        newsTitle: "ወቅታዊ ዜናዎች",
+        news1Title: "የበጎ ፈቃድ የደም ልገሳ መርሃ ግብር ተሳካ",
+        news1Desc: "በኢህሳን ሙስሊም ወጣቶች አስተባባሪነት የተካሄደው የደም ልገሳ መርሃ ግብር በርካታ ወጣቶች በተሳተፉበት በስኬት ተጠናቋል።",
+        news2Title: "አዲስ የስልጠና ማዕከል ስራ ጀመረ",
+        news2Desc: "ለወጣቶች የሙያ እና የቋንቋ ስልጠና የሚሰጥበት አዲስ ማዕከል በይፋ ተመርቆ አገልግሎት መስጠት ጀምሯል።",
+        announcementsTitle: "ማስታወቂያዎች",
+        ann1Title: "ጠቅላላ የአባላት ስብሰባ ጥሪ",
+        ann1Desc: "በመጪው እሁድ ከረፋዱ 4:00 ሰዓት ጀምሮ በማህበሩ ዋና ጽ/ቤት ወሳኝ ውይይት ስለሚደረግ ሁሉም አባላት እንድትገኙ እናሳስባለን።",
+        ann2Title: "የበጎ ፈቃደኞች ምዝገባ ተከፍቷል",
+        ann2Desc: "በሚቀጥለው ወር ለሚካሄደው የማህበረሰብ ድጋፍ ስራ አዲስ በጎ ፈቃደኞችን መመዝገብ ጀምረናል።",
+        futureSection: "ለቀጣይ የሚጨመሩ ፋይሎች፣ ቅጾች እና ዝርዝር ክፍሎች እዚህ ጋር ይካተታሉ።",
+        footerText: "© 2019 ኢህሳን ሙስሊም ወጣቶች። መብቱ በህግ የተጠበቀ ነው።"
+      },
+      om: {
+        siteTitle: "Dargaggoota Muslimaa Ihsaan",
+        siteSubtitle: "Tola ooltummaa, beekumsaa fi obbolummaa",
+        logout: "Ba'i",
+        worksTitle: "Hojiiwwan Hojjetaman",
+        worksDesc: "Hojiiwwan hawaasummaa fi tola ooltummaa waldaa Dargaggoota Muslimaa Ihsaaniin raawwataman.",
+        work1Title: "Deeggarsa Ramadaanaa fi Iidaa",
+        work1Desc: "Hojii deeggarsa nyaataa fi kennaa ayyaanaa namoota harka qalleeyyii ta'aniif walitti qabuu fi raabsuu.",
+        work2Title: "Barnootaa fi Leenjii",
+        work2Desc: "Dargaggootaaf leenjii Qur'aanaa, amala gaarii fi ogummaa kennuu.",
+        work3Title: "Dhiiga Arjoomuu fi Eegumsa Naannoo",
+        work3Desc: "Sagantaa tola ooltummaa dhiiga arjoomuu fi biqiltuu dhaabuu yeroo yeroon gaggeeffamu.",
+        tabRegister: "Galmee Haaraa",
+        tabLogin: "Seeni (Login)",
+        fullName: "Maqaa Guutuu",
+        phoneOrEmail: "Bilbila ykn Imeelii",
+        password: "Jecha Iccitii",
+        btnRegister: "Galmaa'iitii Seeni",
+        btnLogin: "Seeni",
+        authNote: "Erga galmooftanii ykn seentanii booda oduuwwanii fi beeksisoota arguu dandeessu.",
+        welcomeUser: "Baga nagaan dhuftan,",
+        dashboardSubtitle: "Daashboordii miseensotaa: Oduuwwanii fi Beeksisoota",
+        newsTitle: "Oduuwwan Wayitaa",
+        news1Title: "Sagantaan dhiiga arjoomuu milkaa'inaan xumurame",
+        news1Desc: "Sagantaan dhiiga arjoomuu qindoomina dargaggoota Ihsaaniin gaggeeffame hirmaannaa gaariin xumurameera.",
+        news2Title: "Giddugalli leenjii haaraan hojii jalqabe",
+        news2Desc: "Giddugalli leenjii ogummaa fi afaanii dargaggootaaf kennu ifatti eebbifamee hojii jalqabeera.",
+        announcementsTitle: "Beeksisoota",
+        ann1Title: "Waamicha Walgahii Waliigalaa Miseensotaa",
+        ann1Desc: "Dilbata dhufu sa'aatii 4:00 irratti waajjira waldaatti marii murteessaan waan jiruuf hundi keessan akka argamtan.",
+        ann2Title: "Galmeen tola ooltotaa banameera",
+        ann2Desc: "Hojii deeggarsa hawaasaa ji'a dhufuuf tola ooltota haaraa galmeessuu jalqabneerra.",
+        futureSection: "Faayiloonni, unkaaleenii fi kutaaleen dabalataa gara fuulduraatti asitti dabalamu.",
+        footerText: "© 2019 Dargaggoota Muslimaa Ihsaan. Mirgi hundi seeraan eegamaa dha."
       },
       en: {
-        title: 'Ihsan Muslim Youth',
-        brandName: 'Ihsan Muslim Youth',
-        brandSubtitle: 'Social & Spiritual Initiative',
-        navNews: 'News',
-        navAnn: 'Announcements',
-        navAuth: 'Log in / Register',
-        badge: 'Official Portal',
-        heroTitle: 'Ihsan Muslim Youth',
-        heroDesc: 'An association strengthening youth unity, charity, education, and community service. Explore our recent work, news, and announcements here.',
-        btnWorks: 'Recent Works',
-        btnJoin: 'Become a Member (Sign up)',
-        worksTitle: 'Recent Works',
-        worksSub: 'Photos from our latest community activities',
-        w1Tag: 'Charity',
-        w1Title: 'Support Distribution Program',
-        w1Desc: 'Food and essential items distributed to families in need.',
-        w2Tag: 'Education & Training',
-        w2Title: 'Youth Awareness Forum',
-        w2Desc: 'Discussion on education, entrepreneurship, and social responsibility.',
-        w3Tag: 'Environment',
-        w3Title: 'Neighborhood Cleanup & Planting',
-        w3Desc: 'Members collaborating on local sanitation and tree care.',
-        newsTitle: 'News',
-        n1Date: 'December 2026',
-        n1Title: 'New Member Registration Phase Opened',
-        n1Desc: 'Youth interested in joining committees can register using the form below.',
-        n2Date: 'November 2026',
-        n2Title: 'Quarterly Activity Summary',
-        n2Desc: 'A report summarizing key projects from recent months is ready.',
-        annTitle: 'Announcements',
-        a1Tag: 'Urgent Call',
-        a1Title: 'General Members Meeting',
-        a1Desc: 'Date, time, and venue will be announced on our Telegram channel and here.',
-        a2Tag: 'Notice',
-        a2Title: 'Volunteer Team Selection',
-        a2Desc: 'Interested members should submit their details in the registration form.',
-        authTitle: 'Member Login & Registration',
-        authNote: '(Initial draft — full database authentication will be connected later)',
-        tabSignup: 'Sign up / Register',
-        lblId: 'Email or Phone',
-        lblPass: 'Password',
-        btnLogin: 'Log in',
-        lblName: 'Full Name',
-        lblPhone: 'Phone Number',
-        btnSignup: 'Sign up',
-        footerOrg: 'Ihsan Muslim Youth',
-        footerCopy: '© 2026 All rights reserved',
-        phoneBtn: '📞 Phone: +251 9XX XXX XXX',
-        loginMsg: 'Login test received. (Real database will be connected later)',
-        signupMsg: 'Registration test received. (Real database will be connected later)'
+        siteTitle: "Ihsan Muslim Youth",
+        siteSubtitle: "Charity, Knowledge & Brotherhood",
+        logout: "Logout",
+        worksTitle: "Our Completed Works",
+        worksDesc: "Major community and charity initiatives accomplished by Ihsan Muslim Youth.",
+        work1Title: "Ramadan & Eid Support",
+        work1Desc: "Collecting and distributing food packages and holiday gifts for families in need.",
+        work2Title: "Education & Training",
+        work2Desc: "Providing Quran, ethics, and life-skills development workshops for youth.",
+        work3Title: "Blood Donation & Environment",
+        work3Desc: "Regular voluntary blood donation drives and tree-planting campaigns.",
+        tabRegister: "Register",
+        tabLogin: "Login",
+        fullName: "Full Name",
+        phoneOrEmail: "Phone Number or Email",
+        password: "Password",
+        btnRegister: "Register & Enter",
+        btnLogin: "Login",
+        authNote: "News and announcements will appear after you register or log in.",
+        welcomeUser: "Welcome,",
+        dashboardSubtitle: "Member Dashboard: Latest News and Announcements",
+        newsTitle: "Latest News",
+        news1Title: "Voluntary Blood Donation Drive Succeeds",
+        news1Desc: "The blood donation campaign coordinated by Ihsan Muslim Youth concluded successfully with high youth participation.",
+        news2Title: "New Training Center Launched",
+        news2Desc: "A new center offering vocational and language training for youth has officially opened.",
+        announcementsTitle: "Announcements",
+        ann1Title: "General Member Meeting Notice",
+        ann1Desc: "An important meeting will be held this Sunday at 10:00 AM (4:00 local time) at the main office.",
+        ann2Title: "Volunteer Registration Open",
+        ann2Desc: "We have started registering new volunteers for next month's community support program.",
+        futureSection: "Additional files, forms, and future sections will be added here.",
+        footerText: "© 2026 Ihsan Muslim Youth. All rights reserved."
       }
     };
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const t = translations[lang];
-      document.title = t.title;
-      document.getElementById('brand-name').textContent = t.brandName;
-      document.getElementById('brand-subtitle').textContent = t.brandSubtitle;
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
+    function changeLanguage(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (t[key]) el.textContent = t[key];
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
       });
-
-      const btnAm = document.getElementById('btn-am');
-      const btnEn = document.getElementById('btn-en');
-      if (lang === 'am') {
-        btnAm.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-800 text-white transition';
-        btnEn.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition';
-      } else {
-        btnEn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-800 text-white transition';
-        btnAm.className = 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition';
-      }
     }
 
     function switchAuthTab(tab) {
-      const loginForm = document.getElementById('form-login');
-      const signupForm = document.getElementById('form-signup');
-      const tabLogin = document.getElementById('tab-login');
-      const tabSignup = document.getElementById('tab-signup');
-      const msg = document.getElementById('auth-message');
+      const regForm = document.getElementById('registerForm');
+      const loginForm = document.getElementById('loginForm');
+      const tabReg = document.getElementById('tabRegister');
+      const tabLogin = document.getElementById('tabLogin');
 
-      msg.classList.add('hidden');
-
-      if (tab === 'login') {
-        loginForm.classList.remove('hidden');
-        signupForm.classList.add('hidden');
-        tabLogin.className = 'py-2 rounded-lg text-sm font-semibold bg-white text-emerald-900 shadow-sm';
-        tabSignup.className = 'py-2 rounded-lg text-sm font-semibold text-slate-600';
+      if (tab === 'register') {
+        regForm.classList.remove('hidden-section');
+        loginForm.classList.add('hidden-section');
+        tabReg.classList.add('border-b-2', 'border-emerald-700', 'text-emerald-800', 'font-bold');
+        tabReg.classList.remove('text-slate-500');
+        tabLogin.classList.remove('border-b-2', 'border-emerald-700', 'text-emerald-800', 'font-bold');
+        tabLogin.classList.add('text-slate-500');
       } else {
-        signupForm.classList.remove('hidden');
-        loginForm.classList.add('hidden');
-        tabSignup.className = 'py-2 rounded-lg text-sm font-semibold bg-white text-emerald-900 shadow-sm';
-        tabLogin.className = 'py-2 rounded-lg text-sm font-semibold text-slate-600';
+        loginForm.classList.remove('hidden-section');
+        regForm.classList.add('hidden-section');
+        tabLogin.classList.add('border-b-2', 'border-emerald-700', 'text-emerald-800', 'font-bold');
+        tabLogin.classList.remove('text-slate-500');
+        tabReg.classList.remove('border-b-2', 'border-emerald-700', 'text-emerald-800', 'font-bold');
+        tabReg.classList.add('text-slate-500');
       }
     }
 
-    function handleAuthSubmit(event, actionType) {
+    function handleAuth(event, type) {
       event.preventDefault();
-      const t = translations[currentLang];
-      const msg = document.getElementById('auth-message');
-      msg.textContent = actionType === 'login' ? t.loginMsg : t.signupMsg;
-      msg.classList.remove('hidden');
-      event.target.reset();
+      let name = "አባል";
+      if (type === 'register') {
+        name = document.getElementById('regName').value || "አባል";
+      } else {
+        name = document.getElementById('loginUser').value || "አባል";
+      }
+
+      document.getElementById('displayUserName').textContent = name;
+      document.getElementById('landingScreen').classList.add('hidden-section');
+      document.getElementById('dashboardScreen').classList.remove('hidden-section');
+      document.getElementById('logoutBtn').classList.remove('hidden-section');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function logout() {
+      document.getElementById('dashboardScreen').classList.add('hidden-section');
+      document.getElementById('landingScreen').classList.remove('hidden-section');
+      document.getElementById('logoutBtn').classList.add('hidden-section');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
 </body>
