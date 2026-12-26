@@ -1,1 +1,102 @@
 
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የማህበራችን መግቢያ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <!-- መሪ / Navigation -->
+  <header class="bg-emerald-800 text-white sticky top-0 z-10 shadow">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="font-bold text-lg">የማህበራችን ስም</div>
+      <nav class="flex gap-4 text-sm">
+        <a href="#announcements" class="hover:underline">ማስታወቂያ</a>
+        <a href="#documents" class="hover:underline">ሰነዶች</a>
+        <a href="#members" class="hover:underline">አባላት</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- መነሻ ክፍል -->
+  <section class="max-w-5xl mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+      <span class="inline-block text-xs font-semibold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+        ይፋዊ የመረጃ ማዕከል
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-bold mt-3">
+        እንኳን ወደ ማህበራችን ድረ-ገጽ በደህና መጡ
+      </h1>
+      <p class="text-slate-600 mt-2 leading-relaxed">
+        ይህ ገጽ የማህበሩን ማስታወቂያዎች፣ መመሪያዎች፣ ሪፖርቶች እና የአባላት መረጃ በአንድ ቦታ ለማደራጀት የተዘጋጀ የመጀመሪያ ቅጂ ነው።
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href="#announcements" class="bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-emerald-800">
+          አዳዲስ ማስታወቂያዎች
+        </a>
+        <a href="#documents" class="bg-slate-100 text-slate-800 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-200">
+          ሰነዶችን ይመልከቱ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ማስታወቂያዎች -->
+  <section id="announcements" class="max-w-5xl mx-auto px-4 pb-8">
+    <h2 class="text-xl font-bold mb-3">ማስታወቂያዎች</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <article class="bg-white p-5 rounded-xl border border-slate-200">
+        <p class="text-xs text-slate-500">ታኅሣሥ 2026</p>
+        <h3 class="font-semibold text-lg mt-1">ጠቅላላ ጉባኤ ጥሪ</h3>
+        <p class="text-sm text-slate-600 mt-2">
+          የአባላት አመታዊ ስብሰባ ቀን እና ቦታ በቅርቡ በዚህ ገጽ ይገለጻል።
+        </p>
+      </article>
+      <article class="bg-white p-5 rounded-xl border border-slate-200">
+        <p class="text-xs text-slate-500">መመሪያ</p>
+        <h3 class="font-semibold text-lg mt-1">የመዋጮ ክፍያ መርሃ-ግብር</h3>
+        <p class="text-sm text-slate-600 mt-2">
+          ወርሃዊ መዋጮ የሚከፈልባቸው መንገዶች እና የደረሰኝ ማስረጃ የማስገቢያ ሂደት።
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ሰነዶች -->
+  <section id="documents" class="max-w-5xl mx-auto px-4 pb-8">
+    <h2 class="text-xl font-bold mb-3">ሰነዶች እና ሪፖርቶች</h2>
+    <div class="bg-white rounded-xl border border-slate-200 divide-y">
+      <div class="p-4 flex items-center justify-between">
+        <div>
+          <p class="font-medium">የማህበሩ መተዳደሪያ ደንብ (PDF)</p>
+          <p class="text-xs text-slate-500">የተሻሻለ ቅጂ</p>
+        </div>
+        <span class="text-xs bg-slate-100 px-3 py-1 rounded-full">በቅርቡ ይታከላል</span>
+      </div>
+      <div class="p-4 flex items-center justify-between">
+        <div>
+          <p class="font-medium">የሩብ ዓመት የገንዘብ ሪፖርት</p>
+          <p class="text-xs text-slate-500">ለአባላት ክፍት ማጠቃለያ</p>
+        </div>
+        <span class="text-xs bg-slate-100 px-3 py-1 rounded-full">በቅርቡ ይታከላል</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- የአባላት ማጠቃለያ -->
+  <section id="members" class="max-w-5xl mx-auto px-4 pb-12">
+    <h2 class="text-xl font-bold mb-3">የአባላት መረጃ ማዕከል</h2>
+    <div class="bg-white p-5 rounded-xl border border-slate-200">
+      <p class="text-sm text-slate-600">
+        ለአባላት ዝርዝር፣ ኮሚቴዎች እና የምዝገባ ቅጽ የGoogle Form ወይም የGoogle Sheet ሊንክ እዚህ ማስገባት ይችላሉ።
+      </p>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-300 text-center text-xs py-6">
+    © 2026 የማህበራችን ስም — ሁሉም መብቶች የተጠበቁ ናቸው
+  </footer>
+</body>
+</html>
