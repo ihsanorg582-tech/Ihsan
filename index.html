@@ -26,36 +26,46 @@
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- ሄደር (ስም ከአርማው ፊት ለፊት + የአርማ ቦታ) -->
-  <header class="bg-emerald-900 text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="text-right sm:text-left">
-          <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide leading-tight text-white" data-i18n="orgName">
-            ኢህሳን ሙስሊም ወጣቶች
-          </h1>
-          <p class="text-xs sm:text-sm text-emerald-200 font-medium mt-0.5" data-i18n="orgTagline">
-            በጎ አድራጎት፣ እውቀትና ወንድማማችነት
-          </p>
-        </div>
-        <!-- የአርማ ቦታ፡ logo.png የሚለውን በራስህ አርማ ስም መተካት ትችላለህ -->
-        <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-lg bg-white p-1 overflow-hidden shadow-md shrink-0 border-2 border-amber-400 flex items-center justify-center">
-  <img
-    src="logo.jpg"
-    alt="የኢህሳን ሙስሊም ወጣቶች አርማ"
-    class="w-full h-full object-contain"
-    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-  />
-  <span style="display:none;" class="text-emerald-900 font-extrabold text-2xl w-full h-full items-center justify-center">
-    ኢ
-  </span>
-</div>
+  <header class="relative overflow-hidden text-white shadow-md sticky top-0 z-40 bg-emerald-950">
+  <!-- የባክግራውንድ ፎቶ (የራስህን ፎቶ ስም እዚህ ጻፍ) -->
+  <div
+    class="absolute inset-0 bg-center bg-cover opacity-40"
+    style="background-image: url('header-bg.jpg');"
+    aria-hidden="true"
+  ></div>
 
+  <!-- ጽሑፉ እንዲነበብ የሚያደርግ መሸፈኛ -->
+  <div class="relative max-w-5xl mx-auto px-4 py-5 flex items-center justify-between gap-4 bg-gradient-to-r from-emerald-950/85 via-emerald-900/75 to-emerald-950/85">
+    <div class="flex items-center gap-3.5">
+      <div class="text-right sm:text-left">
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide leading-tight text-white drop-shadow" data-i18n="orgName">
+          ኢህሳን ሙስሊም ወጣቶች
+        </h1>
+        <p class="text-xs sm:text-sm text-emerald-100 font-medium mt-0.5 drop-shadow" data-i18n="orgTagline">
+          በጎ አድራጎት፣ እውቀትና ወንድማማችነት
+        </p>
+      </div>
 
-      <button id="logoutBtn" onclick="logoutToLanding()" class="hidden-screen bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-        <span data-i18n="logout">ውጣ</span>
-      </button>
+      <!-- የአርማ ሳጥን (logo.jpg እንዳለ ይቆያል) -->
+      <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-lg bg-white p-1 overflow-hidden shadow-md shrink-0 border-2 border-amber-400 flex items-center justify-center">
+        <img
+          src="logo.jpg"
+          alt="የኢህሳን ሙስሊም ወጣቶች አርማ"
+          class="w-full h-full object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span style="display:none;" class="text-emerald-900 font-extrabold text-2xl w-full h-full items-center justify-center">
+          ኢ
+        </span>
+      </div>
     </div>
-  </header>
+
+    <button id="logoutBtn" onclick="logoutToLanding()" class="hidden-screen bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+      <span data-i18n="logout">ውጣ</span>
+    </button>
+  </div>
+</header>
+
 
   <!-- ከሄደሩ ቀኝ ትንሽ ዝቅ ብሎ የቋንቋ መቀየሪያ -->
   <div class="max-w-5xl mx-auto w-full px-4 pt-3 flex justify-end">
