@@ -503,6 +503,46 @@
       document.getElementById("logoutBtn").classList.add("hidden-screen");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+        let tasbihCount = 0;
+
+    const appTitles = {
+      quranApp: "📖 ቁርአን (MP3 እና ንባብ)",
+      hadithApp: "📜 ሀዲስ",
+      kitabApp: "📚 ኪታብ PDF",
+      qiblaApp: "🧭 ቂብላ አቅጣጫ",
+      tasbihApp: "📿 ተስቢህ እና ዚክር መቁጠሪያ"
+    };
+
+    function openMiniApp(appId) {
+      const viewer = document.getElementById("miniAppViewer");
+      const title = document.getElementById("miniAppTitle");
+      
+      // ሁሉንም ክፍሎች ደብቅ
+      document.querySelectorAll(".mini-app-content").forEach(el => {
+        el.classList.add("hidden-screen");
+      });
+
+      // የተመረጠውን ብቻ አሳይ
+      document.getElementById(appId).classList.remove("hidden-screen");
+      title.textContent = appTitles[appId] || "Mini App";
+      viewer.classList.remove("hidden-screen");
+      viewer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeMiniApp() {
+      document.getElementById("miniAppViewer").classList.add("hidden-screen");
+    }
+
+    function incrementTasbih() {
+      tasbihCount += 1;
+      document.getElementById("tasbihCountDisplay").textContent = tasbihCount;
+    }
+
+    function resetTasbih() {
+      tasbihCount = 0;
+      document.getElementById("tasbihCountDisplay").textContent = tasbihCount;
+    }
+
   </script>
 </body>
 </html>
