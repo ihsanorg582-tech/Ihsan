@@ -26,28 +26,28 @@
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- ሄደር (ስም ከአርማው ፊት ለፊት + የአርማ ቦታ) -->
-  <header class="relative overflow-hidden text-white shadow-md sticky top-0 z-40 bg-emerald-950">
-  <!-- የባክግራውንድ ፎቶ (የራስህን ፎቶ ስም እዚህ ጻፍ) -->
+  <header class="relative overflow-hidden text-white shadow-lg sticky top-0 z-40 bg-emerald-950 min-h-[165px] sm:min-h-[210px] md:min-h-[240px] flex items-center">
+  <!-- የባክግራውንድ ፎቶ (ትንሽ b: bg_.jpg) -->
   <div
-    class="absolute inset-0 bg-center bg-cover opacity-80"
-    style="background-image: url('header-bg_.jpg');"
+    class="absolute inset-0 bg-center bg-cover opacity-95"
+    style="background-image: url('bg_.jpg');"
     aria-hidden="true"
   ></div>
 
-  <!-- ጽሑፉ እንዲነበብ የሚያደርግ መሸፈኛ -->
-  <div class="relative max-w-5xl mx-auto px-4 py-5 flex items-center justify-between gap-4 bg-gradient-to-r from-emerald-950/85 via-emerald-900/75 to-emerald-950/85">
-    <div class="flex items-center gap-3.5">
-      <div class="text-right sm:text-left">
-        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-wide leading-tight text-white drop-shadow" data-i18n="orgName">
+  <!-- ጽሑፉ እንዲነበብ ብቻ የሚያግዝ ለስላሳ መሸፈኛ -->
+  <div class="relative w-full max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10 flex items-center justify-between gap-4 bg-gradient-to-r from-emerald-950/70 via-emerald-950/35 to-emerald-950/70">
+    <div class="flex items-center justify-between w-full gap-4 min-w-0">
+      <div class="text-left min-w-0">
+        <h1 class="text-xl sm:text-3xl md:text-4xl font-extrabold tracking-wide leading-tight text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]" data-i18n="orgName">
           ኢህሳን ሙስሊም ወጣቶች
         </h1>
-        <p class="text-xs sm:text-sm text-emerald-100 font-medium mt-0.5 drop-shadow" data-i18n="orgTagline">
+        <p class="text-xs sm:text-base text-emerald-100 font-medium mt-1.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" data-i18n="orgTagline">
           በጎ አድራጎት፣ እውቀትና ወንድማማችነት
         </p>
       </div>
 
-      <!-- የአርማ ሳጥን (logo.jpg እንዳለ ይቆያል) -->
-      <div class="w-20 h-14 sm:w-24 sm:h-16 rounded-lg bg-white p-1 overflow-hidden shadow-md shrink-0 border-2 border-amber-400 flex items-center justify-center">
+      <!-- የአርማ ሳጥን (ትልቅ እና አራት ማዕዘን) -->
+      <div class="w-28 h-20 sm:w-40 sm:h-28 rounded-xl bg-white p-1.5 sm:p-2 overflow-hidden shadow-xl shrink-0 border-2 border-amber-400 flex items-center justify-center">
         <img
           src="logo.jpg"
           alt="የኢህሳን ሙስሊም ወጣቶች አርማ"
@@ -60,11 +60,12 @@
       </div>
     </div>
 
-    <button id="logoutBtn" onclick="logoutToLanding()" class="hidden-screen bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+    <button id="logoutBtn" onclick="logoutToLanding()" class="hidden-screen bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm shrink-0">
       <span data-i18n="logout">ውጣ</span>
     </button>
   </div>
 </header>
+
 
 
   <!-- ከሄደሩ ቀኝ ትንሽ ዝቅ ብሎ የቋንቋ መቀየሪያ -->
