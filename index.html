@@ -613,6 +613,64 @@
       tasbihCount = 0;
       document.getElementById("tasbihCountDisplay").textContent = tasbihCount;
     }
+    function openForgotPasswordModal() {
+      const box = document.getElementById("forgotPasswordBox");
+      const msg = document.getElementById("resetStatusMsg");
+      if (msg) {
+        msg.style.display = "none";
+        msg.textContent = "";
+      }
+      if (box) {
+        box.classList.remove("hidden-screen");
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function closeForgotPasswordModal() {
+      const box = document.getElementById("forgotPasswordBox");
+      if (box) {
+        box.style.display = "none";
+        box.classList.add("hidden-screen");
+      }
+    }
+
+    function showLoginFailure(message) {
+      const errBox = document.getElementById("loginErrorBox");
+      const errText = document.getElementById("loginErrorText");
+      if (errText && message) errText.textContent = message;
+      if (errBox) {
+        errBox.classList.remove("hidden-screen");
+        errBox.style.display = "block";
+      }
+    }
+
+    function clearLoginFailure() {
+      const errBox = document.getElementById("loginErrorBox");
+      if (errBox) {
+        errBox.style.display = "none";
+        errBox.classList.add("hidden-screen");
+      }
+    }
+
+    async function handleForgotPasswordSubmit() {
+      const emailEl = document.getElementById("resetEmailInput");
+      const msgEl = document.getElementById("resetStatusMsg");
+      const email = (emailEl ? emailEl.value : "").trim();
+
+      if (!msgEl) return;
+      msgEl.style.display = "block";
+
+      if (!email) {
+        msgEl.textContent = "እባክዎ ኢሜይል ያስገቡ።";
+        msgEl.className = "text-xs font-semibold text-red-700";
+        return;
+      }
+
+      msgEl.textContent =
+        "ጥያቄዎ ተመዝግቧል። ዳታቤዝ ሲገናኝ ወደ " + email + " የማደሻ ሊንክ ይላካል።";
+      msgEl.className = "text-xs font-semibold text-emerald-900";
+    }
 
   </script>
 </body>
