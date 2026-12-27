@@ -154,6 +154,23 @@
       </div>
 
       <!-- የመመዝገቢያ ቅጽ (ከመግቢያ/ሎጊን መቀየሪያ ጋር) -->
+      <div class="max-w-md mx-auto flex justify-end gap-2 mb-3">
+  <button
+    type="button"
+    onclick="switchMode('register')"
+    class="w-12 h-12 rounded-full bg-emerald-800 text-white text-xs font-bold shadow flex items-center justify-center"
+  >
+    ምዝገባ
+  </button>
+  <button
+    type="button"
+    onclick="switchMode('login')"
+    class="w-12 h-12 rounded-full bg-white text-emerald-900 border border-emerald-700 text-xs font-bold shadow flex items-center justify-center"
+  >
+    Login
+  </button>
+</div>
+
       <div class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         <div class="flex border-b border-slate-200 mb-6">
           <button id="tabRegister" type="button" onclick="switchMode('register')" class="w-1/2 pb-2.5 font-bold text-emerald-900 border-b-2 border-emerald-800" data-i18n="registerTab">
