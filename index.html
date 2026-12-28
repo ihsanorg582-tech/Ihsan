@@ -20,7 +20,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* ለኢስላሚክ ዎልፔፐር ካርዶች ቀላል የጂኦሜትሪክ ባክግራውንድ */
     .islamic-pattern {
       background-color: #064e3b;
       background-image:
@@ -126,7 +125,7 @@
     <!-- 1ኛ ስክሪን (መነሻ)፡ ትናንሽ የሥራ ጋለሪ ከላይ + Mini Apps ከታች -->
     <section id="landingScreen" class="space-y-8">
 
-      <!-- በቅርብ የተሠሩ ሥራዎች ጋለሪ (አነስ ያለ መጠን፣ ከMini Apps በላይ) -->
+      <!-- በቅርብ የተሠሩ ሥራዎች ጋለሪ -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-base sm:text-lg font-bold text-emerald-950" data-i18n="recentWorksTitle">በቅርብ የተሠሩ ሥራዎች</h2>
@@ -207,7 +206,7 @@
           <button type="button" onclick="openMiniAppScreen('prayerApp')" class="bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-4 flex flex-col items-center text-center gap-1.5 shadow-sm transition group">
             <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-xl group-hover:scale-105 transition">🕌</div>
             <span class="font-bold text-slate-800 text-sm">የሶላት ሰዓት</span>
-            <span class="text-[11px] text-slate-500">ኢትዮጵያ</span>
+            <span class="text-[11px] text-slate-500">አላርምና አዛን</span>
           </button>
 
           <button type="button" onclick="openMiniAppScreen('notesApp')" class="bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-4 flex flex-col items-center text-center gap-1.5 shadow-sm transition group">
@@ -243,7 +242,7 @@
       </div>
     </section>
 
-    <!-- ለብቻው የሚከፈት የMini App ስክሪን (ሁሉም አፖች እዚህ ውስጥ በአዲስ ስክሪን ይከፈታሉ) -->
+    <!-- ለብቻው የሚከፈት የMini App ስክሪን -->
     <section id="miniAppScreen" class="hidden-screen fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
       <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden my-4">
         <div class="flex items-center justify-between bg-emerald-950 text-white px-5 py-4">
@@ -331,20 +330,37 @@
             </div>
           </div>
 
-          <!-- 7. የሶላት ሰዓት (ኢትዮጵያ) -->
+          <!-- 7. የሶላት ሰዓት (አላርም እና አዛን) -->
           <div id="prayerApp" class="mini-app-content hidden-screen space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-              <span>📍 አዲስ አበባ / ኢትዮጵያ (የማጣቀሻ ሰዓታት)</span>
+              <span>📍 አዲስ አበባ / ኢትዮጵያ (አላርም እና አዛን)</span>
               <span id="currentEthClock" class="font-bold text-emerald-900"></span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
-              <div class="rounded-xl border border-slate-200 p-3 bg-slate-50 flex justify-between"><span>ፈጅር</span><strong>05:25</strong></div>
-              <div class="rounded-xl border border-slate-200 p-3 bg-slate-50 flex justify-between"><span>ዙሁር</span><strong>12:30</strong></div>
-              <div class="rounded-xl border border-slate-200 p-3 bg-slate-50 flex justify-between"><span>አስር</span><strong>15:50</strong></div>
-              <div class="rounded-xl border border-slate-200 p-3 bg-slate-50 flex justify-between"><span>መግሪብ</span><strong>18:20</strong></div>
-              <div class="rounded-xl border border-slate-200 p-3 bg-slate-50 flex justify-between"><span>ኢሻ</span><strong>19:35</strong></div>
+
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs text-emerald-950">
+                <p class="font-bold">🔊 የአዛን ድምጽ</p>
+                <p id="adhanStatusText" class="text-emerald-800 mt-0.5">ገጹ ክፍት ሲሆን በተመረጠው ሰዓት ይሰማል</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="testAdhanSound()" class="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+                  አዛን ሞክር ▶
+                </button>
+                <button type="button" onclick="stopAdhanSound()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-bold">
+                  አቁም ⏹
+                </button>
+              </div>
             </div>
-            <p class="text-xs text-slate-500">ማሳሰቢያ፡ በየወሩ የፀሐይ መውጣትና መግቢያ ትንሽ ስለሚለያይ ከአካባቢዎ መስጂድ ሰዓት ጋር ያረጋግጡ።</p>
+
+            <div id="prayerAlarmList" class="space-y-2.5 text-sm"></div>
+
+            <p class="text-xs text-slate-500">
+              ማሳሰቢያ፡ በGitHub ሪፖዚተሪህ ላይ <code class="bg-slate-100 px-1 rounded">adhan.mp3</code> ብትጭን እሱን ያሰማል፤ ከሌለ ደግሞ አብሮ የተሰራውን የማሳወቂያ ድምጽ ያሰማል።
+            </p>
+
+            <audio id="adhanAudio" preload="none">
+              <source src="adhan.mp3" type="audio/mpeg" />
+            </audio>
           </div>
 
           <!-- 8. ማስታወሻ -->
@@ -406,7 +422,7 @@
             </div>
           </div>
 
-          <!-- 10–12. ውጫዊ ማህበራዊ ገጾች በአዲስ ስክሪን መክፈቻ -->
+          <!-- 10–12. ውጫዊ ማህበራዊ ገጾች -->
           <div id="externalApp" class="mini-app-content hidden-screen space-y-4 text-center py-4">
             <p id="externalAppDesc" class="text-sm text-slate-600"></p>
             <a id="externalAppLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-block bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm px-6 py-3 rounded-xl shadow">
@@ -673,7 +689,7 @@
       qiblaApp: "🧭 ቂብላ አቅጣጫ",
       tasbihApp: "📿 ተስቢህ እና ዚክር መቁጠሪያ",
       calendarApp: "🗓️ ካላንደር (አማርኛ · English · عربي)",
-      prayerApp: "🕌 የሶላት ሰዓት (ኢትዮጵያ)",
+      prayerApp: "🕌 የሶላት ሰዓት (አላርም እና አዛን)",
       notesApp: "📝 ማስታወሻ",
       wallpaperApp: "🕌 ኢስላሚክ ዎልፔፐር"
     };
@@ -716,8 +732,10 @@
       } catch (_) {
         document.getElementById("calHijriDate").textContent = "التقويم الهجري";
       }
-      document.getElementById("currentEthClock").textContent =
-        "ሰዓት: " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const clockEl = document.getElementById("currentEthClock");
+      if (clockEl) {
+        clockEl.textContent = "ሰዓት: " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
     }
 
     function loadUserNote() {
@@ -742,6 +760,165 @@
       if (status) status.textContent = "ጸድቷል";
     }
 
+    const DEFAULT_PRAYERS = [
+      { id: "fajr", name: "ፈጅር", time: "05:25", enabled: true },
+      { id: "dhuhr", name: "ዙሁር", time: "12:30", enabled: true },
+      { id: "asr", name: "አስር", time: "15:50", enabled: true },
+      { id: "maghrib", name: "መግሪብ", time: "18:20", enabled: true },
+      { id: "isha", name: "ኢሻ", time: "19:35", enabled: true }
+    ];
+
+    let adhanCtx = null;
+    let adhanBeepTimer = null;
+    let lastTriggeredKey = "";
+
+    function getPrayerAlarms() {
+      try {
+        const raw = localStorage.getItem("ihsan_prayer_alarms");
+        if (!raw) return DEFAULT_PRAYERS.map(p => ({ ...p }));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PRAYERS.map(p => ({ ...p }));
+      } catch (_) {
+        return DEFAULT_PRAYERS.map(p => ({ ...p }));
+      }
+    }
+
+    function savePrayerAlarms(list) {
+      localStorage.setItem("ihsan_prayer_alarms", JSON.stringify(list));
+    }
+
+    function renderPrayerAlarms() {
+      const container = document.getElementById("prayerAlarmList");
+      if (!container) return;
+      const alarms = getPrayerAlarms();
+
+      container.innerHTML = alarms.map((p, idx) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <input
+              type="checkbox"
+              ${p.enabled ? "checked" : ""}
+              onchange="togglePrayerAlarm(${idx}, this.checked)"
+              class="w-4 h-4 accent-emerald-800"
+            />
+            <span class="font-bold text-slate-900">${p.name}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="time"
+              value="${p.time}"
+              onchange="updatePrayerTime(${idx}, this.value)"
+              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800"
+            />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function togglePrayerAlarm(index, enabled) {
+      const alarms = getPrayerAlarms();
+      if (!alarms[index]) return;
+      alarms[index].enabled = enabled;
+      savePrayerAlarms(alarms);
+    }
+
+    function updatePrayerTime(index, value) {
+      if (!value) return;
+      const alarms = getPrayerAlarms();
+      if (!alarms[index]) return;
+      alarms[index].time = value;
+      savePrayerAlarms(alarms);
+    }
+
+    function playFallbackChime() {
+      stopAdhanSound();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      adhanCtx = new AudioCtx();
+
+      let count = 0;
+      const ring = () => {
+        if (!adhanCtx || count >= 6) {
+          stopAdhanSound();
+          return;
+        }
+        const osc = adhanCtx.createOscillator();
+        const gain = adhanCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = count % 2 === 0 ? 587.33 : 440;
+        gain.gain.setValueAtTime(0.18, adhanCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, adhanCtx.currentTime + 0.7);
+        osc.connect(gain);
+        gain.connect(adhanCtx.destination);
+        osc.start();
+        osc.stop(adhanCtx.currentTime + 0.72);
+        count += 1;
+      };
+
+      ring();
+      adhanBeepTimer = setInterval(ring, 1100);
+    }
+
+    function triggerAdhan(prayerName) {
+      const status = document.getElementById("adhanStatusText");
+      if (status) status.textContent = "🕌 የ" + prayerName + " አዛን ሰዓት ደርሷል!";
+
+      const audio = document.getElementById("adhanAudio");
+      if (audio) {
+        audio.currentTime = 0;
+        audio.play().catch(() => playFallbackChime());
+      } else {
+        playFallbackChime();
+      }
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("ኢህሳን — የሶላት ሰዓት", { body: "የ" + prayerName + " አዛን ሰዓት ደርሷል።" });
+      }
+    }
+
+    function testAdhanSound() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission().catch(() => {});
+      }
+      triggerAdhan("ሙከራ");
+    }
+
+    function stopAdhanSound() {
+      if (adhanBeepTimer) {
+        clearInterval(adhanBeepTimer);
+        adhanBeepTimer = null;
+      }
+      const audio = document.getElementById("adhanAudio");
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+      if (adhanCtx) {
+        adhanCtx.close().catch(() => {});
+        adhanCtx = null;
+      }
+      const status = document.getElementById("adhanStatusText");
+      if (status) status.textContent = "ድምጽ ቆሟል።";
+    }
+
+    function checkPrayerAlarmsTick() {
+      updateCalendars();
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const currentHM = hh + ":" + mm;
+      const dayKey = now.toISOString().slice(0, 10) + "_" + currentHM;
+
+      if (dayKey === lastTriggeredKey) return;
+
+      const alarms = getPrayerAlarms();
+      const match = alarms.find(p => p.enabled && p.time === currentHM);
+      if (match) {
+        lastTriggeredKey = dayKey;
+        triggerAdhan(match.name);
+      }
+    }
+
     function openMiniAppScreen(appId) {
       document.querySelectorAll(".mini-app-content").forEach(el => el.classList.add("hidden-screen"));
       const target = document.getElementById(appId);
@@ -752,6 +929,7 @@
       document.getElementById("miniAppScreen").scrollTop = 0;
 
       if (appId === "calendarApp" || appId === "prayerApp") updateCalendars();
+      if (appId === "prayerApp") renderPrayerAlarms();
       if (appId === "notesApp") loadUserNote();
     }
 
@@ -770,6 +948,7 @@
     }
 
     function closeMiniAppScreen() {
+      stopAdhanSound();
       document.getElementById("miniAppScreen").classList.add("hidden-screen");
     }
 
@@ -829,6 +1008,9 @@
       msgEl.textContent = "ጥያቄዎ ተመዝግቧል። ዳታቤዝ ሲገናኝ ወደ " + email + " የማደሻ ሊንክ ይላካል።";
       msgEl.className = "text-xs font-semibold text-emerald-900";
     }
+
+    renderPrayerAlarms();
+    setInterval(checkPrayerAlarmsTick, 15000);
   </script>
 </body>
 </html>
